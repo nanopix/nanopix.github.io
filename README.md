@@ -18,6 +18,6 @@ Hinweis: Engobe 2.0.0 liefert beim lokalen `serve` derzeit ein fehlerhaftes Live
 
 ## GitHub Pages
 
-Der Workflow `.github/workflows/deploy.yml` baut und veröffentlicht bei Push auf `main` oder manuellem Start. In den Repository-Einstellungen unter **Pages → Build and deployment** muss **GitHub Actions** gewählt sein. Standardmäßig wird für `https://nanopix.github.io/` gebaut; für eine andere veröffentlichte URL kann die Repository-Variable `SITE_URL` gesetzt werden. Eine eigene Domain muss zusätzlich in GitHub Pages und im DNS eingerichtet werden; dieses Grundgerüst ändert weder DNS noch die bestehende Website.
+Der Workflow `.github/workflows/deploy.yml` baut und veröffentlicht bei Push auf `main` oder manuellem Start eine Entwicklungsvorschau. In den Repository-Einstellungen unter **Pages → Build and deployment** muss **GitHub Actions** gewählt sein. Standardmäßig wird für `https://nanopix.github.io/` gebaut; für eine andere veröffentlichte URL kann die Repository-Variable `SITE_URL` gesetzt werden. Auf GitHub Pages wird keine eigene Domain hinterlegt; dieses Grundgerüst ändert weder DNS noch die bestehende Website.
 
-**Achtung:** Sobald Pages aktiviert ist, veröffentlicht der Workflow zunächst nur die Platzhalterseite. Die Umstellung der produktiven Domain sollte erst nach inhaltlicher und rechtlicher Freigabe erfolgen.
+**Achtung:** GitHub Pages dient nur der Entwicklung. Das produktive Hosting und der separate Deployment-Pfad werden vor dem Go-live festgelegt, eingerichtet und geprüft. Die produktive Umstellung erfolgt erst nach erfolgreicher Formularintegration sowie inhaltlicher und rechtlicher Freigabe.

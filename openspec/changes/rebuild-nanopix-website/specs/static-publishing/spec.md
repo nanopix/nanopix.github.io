@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Der Webauftritt wird reproduzierbar als statische Website gebaut und auf GitHub Pages veröffentlicht.
+Der Webauftritt wird reproduzierbar als statische Website gebaut, zur Entwicklung auf GitHub Pages veröffentlicht und für den Go-live über einen separaten Deployment-Pfad bereitgestellt.
 
 ## ADDED Requirements
 
@@ -14,11 +14,18 @@ Der Build SHALL mit der im Repository festgelegten Toolversion statische Dateien
 - **THEN** enthält das Ausgabeverzeichnis eine auslieferbare Startseite und die benötigten Assets.
 
 ### Requirement: GitHub-Pages-Veröffentlichung
-Der Veröffentlichungsworkflow SHALL den Produktionsbuild als GitHub-Pages-Artefakt bereitstellen und veröffentlichen.
+Der Veröffentlichungsworkflow SHALL den Produktionsbuild zur Entwicklung als GitHub-Pages-Artefakt bereitstellen und veröffentlichen. Auf GitHub Pages SHALL keine eigene Domain hinterlegt werden.
 
 #### Scenario: Veröffentlichung ausführen
 - **WHEN** der Workflow auf dem vorgesehenen Branch oder manuell gestartet wird und erfolgreich durchläuft
 - **THEN** wird das erzeugte Artefakt auf GitHub Pages bereitgestellt.
+
+### Requirement: Separates produktives Deployment
+Für den Go-live SHALL ein von GitHub Pages getrennter produktiver Deployment-Pfad eingerichtet und überprüft werden.
+
+#### Scenario: Produktive Umstellung vorbereiten
+- **WHEN** die Website für den Go-live vorbereitet wird
+- **THEN** sind das produktive Hosting und der Deployment-Pfad festgelegt und die Bereitstellung dort erfolgreich geprüft.
 
 ### Requirement: Konfigurierbare Basis-URL
 Der Produktionsbuild SHALL die konfigurierte öffentliche Basis-URL einschließlich eines möglichen Unterpfads berücksichtigen.
