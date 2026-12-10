@@ -23,12 +23,12 @@
   - [x] Überarbeitete Gestaltungsrichtung mit dem Auftraggeber abstimmen; finale Gestaltung einschließlich Bildern bleibt offen.
 - [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen. Kontakt, Impressum und Datenschutz sind in der lokalen Vorschau als ungeprüfte Platzhalter angelegt; Inhalte und Formular stehen noch aus.
 - [x] 3.3 Entfällt auf Entscheidung des Auftraggebers: Alte Deeplinks müssen nicht erhalten und dafür keine Weiterleitungen eingerichtet werden.
-- [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen. Die Vorschau verwendet das eigene Logo als SVG-Favicon und eine abstrakte CSS-Grafik; finale Bildauswahl und Freigabe stehen aus.
-  - [ ] Titelbild Hosting: Stilisierte Serverlandschaft in dunklem Blau erstellen und freigeben lassen.
-  - [ ] Titelbild Administration: Abstrakte Illustration zu Verwaltung und Vernetzung erstellen und freigeben lassen.
-  - [ ] Unternehmensbereich: Abstrakte Illustration zu Beratung und Zusammenarbeit bei Bedarf erstellen und freigeben lassen.
-  - [ ] Preisbereich: Abstrakte modulare Bausteine bei Bedarf erstellen und freigeben lassen.
-  - [ ] Vereinsangebot: Abstrakte Illustration zu Gemeinschaft und digitaler Zusammenarbeit erstellen und freigeben lassen.
+- [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen. Die Vorschau verwendet das eigene Logo als SVG-Favicon; finale Bildauswahl und Freigabe stehen aus.
+  - [ ] Titelbild Hosting: Stilisierte Serverlandschaft in dunklem Blau als lokalen SVG-Entwurf erstellt; vorläufig bestätigt, abschließende Bildauswahl offen.
+  - [ ] Titelbild Administration: SVG-Entwurf zu Verwaltung und Vernetzung vorläufig bestätigt; Einbindung und abschließende Bildauswahl offen.
+  - [ ] Unternehmensbereich: SVG-Entwurf zu Beratung und Zusammenarbeit vorläufig bestätigt; Einbindung und abschließende Bildauswahl offen.
+  - [ ] Preisbereich: SVG-Entwurf zu modularen Hosting-Paketen vorläufig bestätigt; Einbindung und abschließende Bildauswahl offen.
+  - [ ] Vereinsangebot: SVG-Entwurf vorläufig bestätigt, responsiv in die Vorschau eingebunden und geprüft; abschließende Bildauswahl offen.
 - [ ] 3.5 Benötigte Fremd-Assets mit Lizenzhinweisen lokal bereitstellen; im Browser bei Seitenaufruf und Bedienung einschließlich Formularversand prüfen, dass keine Anfragen an fremde Dienste erfolgen. Die lokale Vorschau benötigt keine Fremd-Assets; Seitenaufruf und Navigation wurden geprüft, Formular und finale Website stehen noch aus.
 
 ## 4. Integration und Veröffentlichung

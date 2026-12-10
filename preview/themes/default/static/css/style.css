@@ -126,34 +126,12 @@ h1 span { color: #91cfff; }
 .button:hover { background: #c4e6ff; border-color: #c4e6ff; }
 
 .hero-art {
-    position: relative;
     justify-self: center;
-    width: min(100%, 27rem);
-    aspect-ratio: 1;
-    border: 1px solid #48657b;
-    border-radius: 50%;
-    background: radial-gradient(circle, #234965 0%, #142b3e 41%, #101e2b 70%);
+    width: min(100%, 32rem);
+    height: auto;
+    border: 1px solid #38566e;
+    border-radius: 0.6rem;
 }
-.art-orbit, .art-axis, .art-core, .art-dot { position: absolute; }
-.art-orbit { border: 1px solid #42637b; border-radius: 50%; }
-.art-orbit-outer { inset: 9%; }
-.art-orbit-inner { inset: 24%; }
-.art-axis-horizontal { inset: 50% 0 auto; border-top: 1px solid #42637b; }
-.art-axis-vertical { inset: 0 auto 0 50%; border-left: 1px solid #42637b; }
-.art-core {
-    inset: 31%;
-    display: grid;
-    place-items: center;
-    border: 1px solid #668ca8;
-    border-radius: 1rem;
-    background: #132d41;
-    transform: rotate(45deg);
-}
-.art-core img { width: 50%; height: auto; transform: rotate(-45deg); }
-.art-dot { width: 0.65rem; aspect-ratio: 1; background: #9bd4ff; border-radius: 50%; }
-.art-dot-one { inset: 14% auto auto 22%; }
-.art-dot-two { inset: 45% 8% auto auto; }
-.art-dot-three { inset: auto auto 12% 35%; }
 
 .section { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .section-heading { max-width: 40rem; margin-block-end: 2.5rem; }
@@ -194,7 +172,15 @@ h2 { margin: 0; font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); letter-spacing: -0
     background: linear-gradient(120deg, #162a3b, #1a3449);
 }
 .association-copy { max-width: 35rem; }
-.association-copy p:first-child { margin-block-start: 0; font-size: 1.15rem; }
+.association-copy p:first-child { margin-block-start: 1.5rem; font-size: 1.15rem; }
+.association-copy p:last-child { margin-block-end: 0; }
+.association-art {
+    justify-self: center;
+    width: min(100%, 24rem);
+    height: auto;
+    border: 1px solid #38566e;
+    border-radius: 0.6rem;
+}
 .draft-note { color: #c4d1dc; }
 .page-content { max-width: 48rem; min-height: 45vh; overflow-wrap: anywhere; hyphens: auto; }
 .page-content h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem); }

@@ -16,6 +16,7 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.references = []
+        self.images = []
         self.current_links = []
         self.robots = None
         self.preview_notice = ""
@@ -34,6 +35,8 @@ class PageParser(HTMLParser):
             self.references.append(attrs["href"])
         if tag in {"img", "script"} and attrs.get("src"):
             self.references.append(attrs["src"])
+        if tag == "img":
+            self.images.append(attrs)
         if tag == "a" and attrs.get("aria-current") == "page":
             self._current_link = True
 
@@ -97,6 +100,13 @@ class PreviewBuildTests(unittest.TestCase):
                         self.assertEqual(parser.robots, "noindex, nofollow")
                         self.assertIn("Entwicklungsvorschau", parser.preview_notice)
                         self.assertIn("nicht freigegeben", parser.preview_notice)
+
+                    association_images = [
+                        image for image in pages["index.html"].images
+                        if re.search(r"/img/vereinsgemeinschaft(?:\.[0-9a-f]{8})?\.svg$", image.get("src", ""))
+                    ]
+                    self.assertEqual(len(association_images), 1)
+                    self.assertEqual(association_images[0].get("alt"), "")
 
                     for relative, page in pages.items():
                         page_url = urljoin(base_url, relative)

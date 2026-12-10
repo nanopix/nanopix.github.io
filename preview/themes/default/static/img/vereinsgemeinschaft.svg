@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#142d41"/>
+      <stop offset="1" stop-color="#0b1825"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#4f9bd0" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#4f9bd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#284e69"/>
+      <stop offset="1" stop-color="#122b3d"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b3d55"/>
+      <stop offset="1" stop-color="#0e2334"/>
+    </linearGradient>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#90cfff" stroke-opacity=".09"/>
+    </pattern>
+    <g id="group" stroke-linejoin="round">
+      <path d="m-51 0 51-30L51 0 0 30Z" fill="#467998" stroke="#8ac4e5" stroke-opacity=".85"/>
+      <path d="M-51 0 0 30v22l-51-30Z" fill="url(#front)" stroke="#79b5d8" stroke-opacity=".8"/>
+      <path d="M0 30 51 0v22L0 52Z" fill="url(#side)" stroke="#6ba6c9" stroke-opacity=".8"/>
+      <path d="m-24 0 24-14L24 0 0 14Z" fill="#142f43" stroke="#9bd6f3" stroke-opacity=".8"/>
+      <g fill="#a9e3ff">
+        <circle cx="-11" cy="0" r="3.5"/>
+        <circle cy="-5" r="3.5"/>
+        <circle cx="11" cy="0" r="3.5"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="800" height="800" rx="20" fill="url(#background)"/>
+  <rect width="800" height="800" rx="20" fill="url(#grid)"/>
+  <ellipse cx="400" cy="370" rx="370" ry="350" fill="url(#glow)"/>
+  <g fill="none" stroke="#7abce9" stroke-opacity=".24">
+    <circle cx="400" cy="340" r="220"/>
+    <circle cx="400" cy="340" r="275"/>
+    <path d="M66 522 400 327l334 195M66 580 400 385l334 195M160 635 494 440M250 687 584 492"/>
+    <path d="m400 327 334 195M310 380l334 195M220 433l334 195M130 486l334 195"/>
+  </g>
+  <path d="m78 543 322-188 322 188-322 188Z" fill="#091925" fill-opacity=".72" stroke="#5b94b8" stroke-opacity=".4"/>
+  <path d="m127 543 273-159 273 159-273 159Z" fill="#17344a" stroke="#6faad0" stroke-opacity=".42"/>
+  <path d="m188 543 212-124 212 124-212 124Z" fill="#102b3e" stroke="#79bae5" stroke-opacity=".28"/>
+
+  <g fill="none" stroke="#84c9ed" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 281v63M283 389h37M480 389h37M400 490v26" stroke-width="4"/>
+    <path d="m232 359 168-98 168 98M232 411l168 98 168-98" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+  <g fill="#a9e3ff">
+    <circle cx="400" cy="308" r="4"/>
+    <circle cx="302" cy="389" r="4"/>
+    <circle cx="498" cy="389" r="4"/>
+    <circle cx="400" cy="503" r="4"/>
+  </g>
+
+  <use href="#group" x="400" y="251"/>
+  <use href="#group" x="232" y="389"/>
+  <use href="#group" x="568" y="389"/>
+  <g stroke-linejoin="round">
+    <path d="m320 390 80-46 80 46-80 46Z" fill="#568ead" stroke="#a1d9f3" stroke-opacity=".9"/>
+    <path d="m320 390 80 46v56l-80-46Z" fill="url(#front)" stroke="#a0d4ed" stroke-opacity=".85"/>
+    <path d="m400 436 80-46v56l-80 46Z" fill="url(#side)" stroke="#83bddc" stroke-opacity=".8"/>
+    <path d="m357 390 43-25 43 25-43 25Z" fill="#142f43" stroke="#a9e3ff" stroke-opacity=".8"/>
+    <path d="M0 20C-4 16-22 5-22-5c0-11 14-15 22-5 8-10 22-6 22 5 0 10-18 21-22 25Z" transform="matrix(.8 .46 -.8 .46 400 388)" fill="#a9e3ff"/>
+    <g transform="translate(410 445) matrix(.11 -.064 0 .075 0 0)">
+      <path fill="#8bcff2" d="M400 240H260v280h-70V170h210v70Zm70 0v280h-70V240h70Zm80 210h70v70h-70v-70Z" transform="translate(-170 -150)"/>
+    </g>
+  </g>
+  <use href="#group" x="400" y="546"/>
+
+  <g fill="none" stroke="#91d3f5" stroke-linecap="round" stroke-opacity=".7" stroke-width="2">
+    <path d="M83 325h72M644 325h72M130 641h64M606 641h64M365 110h70"/>
+    <path d="M111 312v26M689 312v26M161 628v26M639 628v26M400 97v26"/>
+  </g>
+  <g fill="#a9e3ff">
+    <circle cx="111" cy="325" r="4"/><circle cx="689" cy="325" r="4"/><circle cx="161" cy="641" r="4"/><circle cx="639" cy="641" r="4"/><circle cx="400" cy="110" r="4"/>
+  </g>
+</svg>
