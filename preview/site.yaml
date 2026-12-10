@@ -1,0 +1,15 @@
+title: nanopix
+description: Lokale Designvorschau für den neuen Webauftritt von nanopix.
+baseUrl: http://localhost:5555/
+language: de
+theme: default
+
+home:
+  page: content/index.md
+
+collections:
+  pages:
+    directory: content/pages
+    permalink: /:slug/
+    sort: weight asc
+    layout: page

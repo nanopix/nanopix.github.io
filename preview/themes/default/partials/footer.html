@@ -1,0 +1,16 @@
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="{{ asset_url 'img/logo.svg' }}" width="47" height="39" alt="">
+            <span>nanopix</span>
+        </div>
+        <nav aria-label="Rechtliches">
+            <ul class="footer-navigation">
+                <li><a href="{{ site.base_path }}/impressum/index.html"{{ if page.slug == 'impressum' }} aria-current="page"{{ end }}>Impressum</a></li>
+                <li><a href="{{ site.base_path }}/datenschutz/index.html"{{ if page.slug == 'datenschutz' }} aria-current="page"{{ end }}>Datenschutz</a></li>
+            </ul>
+        </nav>
+        <p>Design abgeleitet von <a href="https://htmlcodex.com/hair-salon-html-template/">HairCut von HTML Codex</a>,
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; bearbeitet.</p>
+    </div>
+</footer>

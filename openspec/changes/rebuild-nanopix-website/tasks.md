@@ -17,15 +17,20 @@
 
 ## 3. Website umsetzen
 
-- [ ] 3.1 Freigegebenes Design und responsive Navigation als Engobe-Theme umsetzen; Desktop, Mobilansicht und Tastaturbedienung prüfen.
-- [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen.
-- [ ] 3.3 Vorhandene URLs und benötigte Weiterleitungen berücksichtigen; erwartete Zielseiten überprüfen.
-- [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen.
-- [ ] 3.5 Benötigte Fremd-Assets mit Lizenzhinweisen lokal bereitstellen; im Browser bei Seitenaufruf und Bedienung einschließlich Formularversand prüfen, dass keine Anfragen an fremde Dienste erfolgen.
+- [ ] 3.1 Freigegebenes Design und responsive Navigation als Engobe-Theme umsetzen; Desktop, Mobilansicht und Tastaturbedienung prüfen. Eine getrennte lokale Vorschau mit responsiver Navigation ist erstellt und im Browser geprüft, einschließlich vergrößerter Schrift; finale Gestaltung und Integration stehen aus.
+- [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen. Kontakt, Impressum und Datenschutz sind in der lokalen Vorschau als ungeprüfte Platzhalter angelegt; Inhalte und Formular stehen noch aus.
+- [x] 3.3 Entfällt auf Entscheidung des Auftraggebers: Alte Deeplinks müssen nicht erhalten und dafür keine Weiterleitungen eingerichtet werden.
+- [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen. Die Vorschau verwendet das eigene Logo als SVG-Favicon und eine abstrakte CSS-Grafik; finale Bildauswahl und Freigabe stehen aus.
+  - [ ] Titelbild Hosting: Stilisierte Serverlandschaft in dunklem Blau erstellen und freigeben lassen.
+  - [ ] Titelbild Administration: Abstrakte Illustration zu Verwaltung und Vernetzung erstellen und freigeben lassen.
+  - [ ] Unternehmensbereich: Abstrakte Illustration zu Beratung und Zusammenarbeit bei Bedarf erstellen und freigeben lassen.
+  - [ ] Preisbereich: Abstrakte modulare Bausteine bei Bedarf erstellen und freigeben lassen.
+  - [ ] Vereinsangebot: Abstrakte Illustration zu Gemeinschaft und digitaler Zusammenarbeit erstellen und freigeben lassen.
+- [ ] 3.5 Benötigte Fremd-Assets mit Lizenzhinweisen lokal bereitstellen; im Browser bei Seitenaufruf und Bedienung einschließlich Formularversand prüfen, dass keine Anfragen an fremde Dienste erfolgen. Die lokale Vorschau benötigt keine Fremd-Assets; Seitenaufruf und Navigation wurden geprüft, Formular und finale Website stehen noch aus.
 
 ## 4. Integration und Veröffentlichung
 
-- [ ] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen.
+- [ ] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen. Die lokale Vorschau wird automatisiert unter beiden Basis-URLs geprüft; der endgültige Produktionsbuild bleibt vor Go-live zu prüfen.
 - [ ] 4.2 Engobe-Plugin und SMTP-Smarthosting-Dienst integrieren; Formularübermittlung und Fehlerfälle auf der Website Ende zu Ende prüfen.
 - [ ] 4.3 Website zur Entwicklung auf GitHub Pages ohne eigene Domain prüfen.
 - [ ] 4.4 Produktives Hosting festlegen, separaten Deployment-Pfad vor dem Go-live einrichten und prüfen; produktive Umstellung erst nach erfolgreicher Formularintegration und gesonderter Freigabe durchführen.

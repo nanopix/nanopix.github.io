@@ -1,0 +1,18 @@
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<div class="preview-notice">Lokale Designvorschau · Inhalte und Kontaktwege sind noch nicht freigegeben</div>
+<header class="site-header">
+    <div class="header-inner container">
+        <a class="brand" href="{{ site.base_path }}/index.html" aria-label="nanopix – Startseite">
+            <img src="{{ asset_url 'img/logo.svg' }}" width="47" height="39" alt="">
+            <span>nanopix</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+            <ul class="navigation">
+                <li><a href="{{ site.base_path }}/index.html"{{ if page.slug == 'index' }} aria-current="page"{{ end }}>Start</a></li>
+                <li><a href="{{ site.base_path }}/index.html#leistungen">Leistungen</a></li>
+                <li><a href="{{ site.base_path }}/index.html#vereine">Vereine</a></li>
+                <li><a href="{{ site.base_path }}/kontakt/index.html"{{ if page.slug == 'kontakt' }} aria-current="page"{{ end }}>Kontakt</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>

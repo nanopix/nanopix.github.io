@@ -17,6 +17,8 @@ Das Repository enthält ein Engobe-Grundgerüst; die bestehende Produktionsseite
 - Das Theme wird vom HairCut-Template abgeleitet und für Engobe modernisiert. Der Footer behält die Namensnennung von HTML Codex bei und ergänzt einen Link auf CC BY 4.0 sowie einen Hinweis auf die vorgenommenen Änderungen.
 - Benötigte Fremdbibliotheken, CSS, Schriften und weitere Assets werden einschließlich nötiger Lizenzhinweise lokal im Projekt bereitgestellt. Die Website bindet keine fremden CDNs, Tracking-Dienste oder sonstigen Drittanbieter-Ressourcen zur Laufzeit ein. Ein eigener Formulardienst auf eigener Subdomain ist zulässig; explizite Navigation über externe Links bleibt davon unberührt.
 - Die Basis-URL ist für Builds konfigurierbar. Das produktive Hosting und sein Deployment-Pfad sind noch offen und werden vor dem Go-live eingerichtet und geprüft; die produktive Umstellung erfolgt separat nach Freigabe.
+- Solange Inhalte, Kontaktweg und Rechtsseiten nicht freigegeben sind, entsteht das neue Theme als eigenständige lokale Engobe-Vorschau unter `preview/`. Der bestehende Pages-Build bleibt unverändert. Die Vorschau kennzeichnet offene Inhalte und enthält weder ein nicht funktionsfähiges Formular noch ungeprüfte Kontaktdaten oder Rechtstexte. Kontakt, Impressum und Datenschutz erhalten dort klar gekennzeichnete Platzhalterseiten; ihre Vorschau-URLs sind keine Festlegung für die produktive URL-Migration.
+- Die lokale Vorschau wird mit vergrößerter Schrift und Tastatur sowie in Release-Builds mit Root- und Unterpfad-Basis-URL geprüft. Automatisierte Prüfungen bauen eine temporäre Kopie und kontrollieren die tatsächlichen internen Seiten- und Asset-Ziele, damit der bestehende Pages-Build unverändert bleibt.
 
 ## Risks / Trade-offs
 
@@ -30,7 +32,7 @@ Zuerst die neue Website unter der Pages-Adresse prüfen, anschließend Inhalte u
 
 ## Bestandsaufnahme
 
-Stand: 10. Dezember 2026. Untersucht wurden die von der Startseite und der verlinkten About-Seite erreichbaren HTML-Seiten; weitere, nicht verlinkte URLs sind damit nicht ausgeschlossen.
+Stand: 10. Dezember 2026. Untersucht wurden die von der Startseite und der verlinkten About-Seite erreichbaren HTML-Seiten; weitere, nicht verlinkte URLs sind damit nicht ausgeschlossen. Der Auftraggeber hat anschließend entschieden, dass alte Deeplinks nicht erhalten werden müssen und hierfür keine Weiterleitungen erforderlich sind. Die nachfolgenden Migrationsvorschläge sind damit historisch, keine Anforderungen.
 
 | Bisherige URL | Beobachtung | Migrationsvorschlag, noch nicht beschlossen |
 | --- | --- | --- |
@@ -89,6 +91,20 @@ Stand: 10. Dezember 2026. Untersucht wurden Startseite, Kontaktseite, die unter 
 | `img/favicon.ico` | Im HTML referenziertes Favicon; Datei lieferte bei der Prüfung HTTP 404. | Nicht verfügbar | Ein Favicon aus dem eigenen Logo erstellen; kein Stockfoto erforderlich. |
 
 Damit gibt es **vier bestehende Foto-Bildplätze** für eigene oder gegebenenfalls generierte Ersatzmotive; ob alle vier im finalen Layout benötigt werden, bleibt offen. Fotos dürfen nicht als echte Mitarbeiter, Kunden, Referenzen oder eigene Infrastruktur ausgegeben werden, wenn sie das nicht sind. Quellen, Nutzungsrechte, Freigaben und gegebenenfalls Generierungsangaben der tatsächlich verwendeten Motive dokumentieren; Bildausschnitte und Alternativtexte passend zum Einsatz prüfen.
+
+#### Offene Motiventscheidungen
+
+Die aktuelle Vorschau enthält keinen dieser Foto-Bildplätze: Sie verwendet im Titelbereich eine abstrakte CSS-Grafik und hat noch keinen Unternehmens- oder Preisbereich. Die folgenden Vorschläge sind daher mögliche Ergänzungen, keine bereits benötigten Dateien. Jeder Bildplatz wird einzeln beschlossen; ein Verzicht ist jeweils möglich.
+
+| Bildplatz der Bestandsseite | Möglicher Ersatz zur Entscheidung | Status |
+| --- | --- | --- |
+| Hosting-Titelbild (`carousel-1.jpg`) | Stilisierte Serverlandschaft in dunklem Blau; breites Format mit ruhiger Fläche für die Überschrift. Nicht als eigene Infrastruktur ausgeben. | Motivrichtung gewählt; Generierung und Freigabe offen |
+| Administration-Titelbild (`carousel-2.jpg`) | Abstrakte Illustration zu Verwaltung und Vernetzung im breiten Format. | Motivrichtung gewählt; Generierung und Freigabe offen |
+| Unternehmensbereich (`about.jpg`) | Abstrakte Illustration von Beratung und Zusammenarbeit; annähernd quadratisch. Nur bei entsprechendem Abschnitt nötig. | Motivrichtung gewählt; Generierung und Freigabe offen |
+| Preisbereich (`price.jpg`) | Abstrakte modulare Bausteine für Hosting-Pakete; annähernd quadratisch. Nur bei entsprechendem Abschnitt nötig. | Motivrichtung gewählt; Generierung und Freigabe offen |
+| Vereinsangebot | Abstrakte Illustration zu Gemeinschaft und digitaler Zusammenarbeit ohne erkennbare Personen oder Vereinslogos. | Motivrichtung gewählt; Generierung und Freigabe offen |
+
+Logo und SVG-Favicon werden bereits in der Vorschau verwendet; dafür ist kein neues Motiv zu generieren.
 
 Weitere ausschließlich in auskommentierten Startseitenbereichen oder auf Friseur-Demoseiten referenzierte Medien sind `img/team-1.jpg` bis `img/team-4.jpg`, `img/open.jpg`, `img/testimonial-1.jpg` bis `img/testimonial-3.jpg` sowie die sechs Friseur-Icons `haircut.png`, `beard-trim.png`, `mans-shave.png`, `hair-dyeing.png`, `mustache.png` und `stacking.png`. Diese Demo-Inhalte sollen nicht übernommen werden und erzeugen daher derzeit keinen Ersatzbedarf. Ein zusätzlicher Bildbedarf für das Vereinsangebot ist erst nach Festlegung des Layouts zu bewerten. Die New-York-Karte auf der Kontaktseite ist ein externes Embed, kein lokales Bild, und soll nicht ungeprüft übernommen werden.
 
