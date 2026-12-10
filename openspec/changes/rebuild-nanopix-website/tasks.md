@@ -18,6 +18,9 @@
 ## 3. Website umsetzen
 
 - [ ] 3.1 Freigegebenes Design und responsive Navigation als Engobe-Theme umsetzen; Desktop, Mobilansicht und Tastaturbedienung prüfen. Eine getrennte lokale Vorschau mit responsiver Navigation ist erstellt und im Browser geprüft, einschließlich vergrößerter Schrift; finale Gestaltung und Integration stehen aus.
+  - [x] Startseite und gemeinsame Navigation visuell überarbeiten; dunkle Grundgestaltung, lokale Ressourcen und erkennbare Vorschauhinweise beibehalten.
+  - [x] Überarbeitetes Layout auf unterschiedlichen Bildschirmgrößen, mit vergrößerter Schrift und per Tastatur prüfen.
+  - [x] Überarbeitete Gestaltungsrichtung mit dem Auftraggeber abstimmen; finale Gestaltung einschließlich Bildern bleibt offen.
 - [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen. Kontakt, Impressum und Datenschutz sind in der lokalen Vorschau als ungeprüfte Platzhalter angelegt; Inhalte und Formular stehen noch aus.
 - [x] 3.3 Entfällt auf Entscheidung des Auftraggebers: Alte Deeplinks müssen nicht erhalten und dafür keine Weiterleitungen eingerichtet werden.
 - [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen. Die Vorschau verwendet das eigene Logo als SVG-Favicon und eine abstrakte CSS-Grafik; finale Bildauswahl und Freigabe stehen aus.

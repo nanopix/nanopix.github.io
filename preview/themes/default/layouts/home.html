@@ -14,12 +14,23 @@
 
     <main id="inhalt" tabindex="-1">
         <section class="hero" id="start" aria-labelledby="hero-title">
-            <div class="hero-grid" aria-hidden="true"></div>
-            <div class="container hero-content">
-                <p class="eyebrow">nanopix · IT &amp; Hosting</p>
-                <h1 id="hero-title"><span>Hosting?</span><br>Wir lassen Sie nicht im Regen stehen.</h1>
-                <p class="hero-copy">Beratung, Hosting und Administration – für Ihre digitalen Vorhaben.</p>
-                <a class="button" href="#leistungen">Unsere Leistungen <span aria-hidden="true">→</span></a>
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <p class="eyebrow">nanopix · IT &amp; Hosting</p>
+                    <h1 id="hero-title"><span>Hosting?</span><br>Wir lassen Sie nicht im Regen stehen.</h1>
+                    <p class="hero-copy">Beratung, Hosting und Administration – für Ihre digitalen Vorhaben.</p>
+                    <a class="button" href="#leistungen">Unsere Leistungen <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="art-orbit art-orbit-outer"></div>
+                    <div class="art-orbit art-orbit-inner"></div>
+                    <div class="art-axis art-axis-horizontal"></div>
+                    <div class="art-axis art-axis-vertical"></div>
+                    <div class="art-core"><img src="{{ asset_url 'img/logo.svg' }}" width="110" height="91" alt=""></div>
+                    <span class="art-dot art-dot-one"></span>
+                    <span class="art-dot art-dot-two"></span>
+                    <span class="art-dot art-dot-three"></span>
+                </div>
             </div>
         </section>
 
@@ -29,7 +40,7 @@
                 <h2 id="services-title">Was wir bieten</h2>
                 <p>Unsere Leistungsbereiche im Überblick.</p>
             </div>
-            <ul class="services">
+            <ul class="services" role="list">
                 <li class="service"><span class="service-number" aria-hidden="true">01</span><h3>Beratung</h3></li>
                 <li class="service"><span class="service-number" aria-hidden="true">02</span><h3>Hosting</h3></li>
                 <li class="service"><span class="service-number" aria-hidden="true">03</span><h3>Microsoft 365</h3></li>
