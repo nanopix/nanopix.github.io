@@ -4,6 +4,14 @@
             <img src="{{ asset_url 'img/logo.svg' }}" width="47" height="39" alt="">
             <span>nanopix</span>
         </div>
+        <nav id="kunden" aria-label="Kundenzugänge">
+            <span class="footer-label">Für Kunden</span>
+            <ul class="footer-navigation">
+                <li><a href="https://support.nanopix.de/">Supportportal</a></li>
+                <li><a href="https://mail.nanopix.de">Webmailer</a></li>
+                <li><a href="https://status.nanopix.de/status/core">Systemstatus</a></li>
+            </ul>
+        </nav>
         <nav aria-label="Rechtliches">
             <ul class="footer-navigation">
                 <li><a href="{{ site.base_path }}/impressum/index.html"{{ if page.slug == 'impressum' }} aria-current="page"{{ end }}>Impressum</a></li>

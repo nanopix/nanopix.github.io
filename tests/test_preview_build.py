@@ -100,13 +100,25 @@ class PreviewBuildTests(unittest.TestCase):
                         self.assertEqual(parser.robots, "noindex, nofollow")
                         self.assertIn("Entwicklungsvorschau", parser.preview_notice)
                         self.assertIn("nicht freigegeben", parser.preview_notice)
+                        self.assertIn("kunden", parser.ids)
+                        self.assertIn("#kunden", parser.references)
+                        for customer_url in (
+                            "https://support.nanopix.de/",
+                            "https://mail.nanopix.de",
+                            "https://status.nanopix.de/status/core",
+                        ):
+                            self.assertIn(customer_url, parser.references, relative)
 
-                    association_images = [
-                        image for image in pages["index.html"].images
-                        if re.search(r"/img/vereinsgemeinschaft(?:\.[0-9a-f]{8})?\.svg$", image.get("src", ""))
-                    ]
-                    self.assertEqual(len(association_images), 1)
-                    self.assertEqual(association_images[0].get("alt"), "")
+                    for name in (
+                        "vereinsgemeinschaft", "beratung-zusammenarbeit",
+                        "administration-network", "hosting-pakete",
+                    ):
+                        images = [
+                            image for image in pages["index.html"].images
+                            if re.search(rf"/img/{name}(?:\.[0-9a-f]{{8}})?\.svg$", image.get("src", ""))
+                        ]
+                        self.assertEqual(len(images), 1, name)
+                        self.assertEqual(images[0].get("alt"), "", name)
 
                     for relative, page in pages.items():
                         page_url = urljoin(base_url, relative)
