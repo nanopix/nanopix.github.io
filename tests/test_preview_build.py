@@ -17,12 +17,19 @@ class PageParser(HTMLParser):
         self.ids = set()
         self.references = []
         self.current_links = []
+        self.robots = None
+        self.preview_notice = ""
         self._current_link = False
+        self._preview_notice = False
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if tag == "meta" and attrs.get("name") == "robots":
+            self.robots = attrs.get("content")
+        if "preview-notice" in attrs.get("class", "").split():
+            self._preview_notice = True
         if tag in {"a", "link"} and attrs.get("href"):
             self.references.append(attrs["href"])
         if tag in {"img", "script"} and attrs.get("src"):
@@ -33,10 +40,14 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "a":
             self._current_link = False
+        if tag == "div" and self._preview_notice:
+            self._preview_notice = False
 
     def handle_data(self, data):
         if self._current_link and data.strip():
             self.current_links.append(data.strip())
+        if self._preview_notice:
+            self.preview_notice += data
 
 
 class PreviewBuildTests(unittest.TestCase):
@@ -83,6 +94,9 @@ class PreviewBuildTests(unittest.TestCase):
                         parser.feed((output / relative).read_text(encoding="utf-8"))
                         pages[relative] = parser
                         self.assertEqual(parser.current_links, [expected[relative]])
+                        self.assertEqual(parser.robots, "noindex, nofollow")
+                        self.assertIn("Entwicklungsvorschau", parser.preview_notice)
+                        self.assertIn("nicht freigegeben", parser.preview_notice)
 
                     for relative, page in pages.items():
                         page_url = urljoin(base_url, relative)

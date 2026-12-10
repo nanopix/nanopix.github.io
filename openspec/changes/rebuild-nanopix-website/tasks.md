@@ -36,4 +36,5 @@
 - [ ] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen. Die lokale Vorschau wird automatisiert unter beiden Basis-URLs geprüft; der endgültige Produktionsbuild bleibt vor Go-live zu prüfen.
 - [ ] 4.2 Engobe-Plugin und SMTP-Smarthosting-Dienst integrieren; Formularübermittlung und Fehlerfälle auf der Website Ende zu Ende prüfen.
 - [ ] 4.3 Website zur Entwicklung auf GitHub Pages ohne eigene Domain prüfen.
+  - [ ] Workflow auf den Build unter `preview/` umstellen und die öffentliche Entwicklungsvorschau nach Deployment aufrufen und prüfen.
 - [ ] 4.4 Produktives Hosting festlegen, separaten Deployment-Pfad vor dem Go-live einrichten und prüfen; produktive Umstellung erst nach erfolgreicher Formularintegration und gesonderter Freigabe durchführen.

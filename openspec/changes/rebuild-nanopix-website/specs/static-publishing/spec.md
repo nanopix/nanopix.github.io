@@ -20,6 +20,10 @@ Der Veröffentlichungsworkflow SHALL den Produktionsbuild zur Entwicklung als Gi
 - **WHEN** der Workflow auf dem vorgesehenen Branch oder manuell gestartet wird und erfolgreich durchläuft
 - **THEN** wird das erzeugte Artefakt auf GitHub Pages bereitgestellt.
 
+#### Scenario: Öffentliche Entwicklungsvorschau
+- **WHEN** der Workflow die Vorschau für die Abstimmung veröffentlicht
+- **THEN** baut er das Projekt unter `preview/` mit der konfigurierten Basis-URL und veröffentlicht dessen Ausgabeverzeichnis; die Seiten kennzeichnen unfertige Inhalte und sind nicht als produktiver Webauftritt auszugeben.
+
 ### Requirement: Separates produktives Deployment
 Für den Go-live SHALL ein von GitHub Pages getrennter produktiver Deployment-Pfad eingerichtet und überprüft werden.
 

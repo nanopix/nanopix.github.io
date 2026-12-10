@@ -34,12 +34,12 @@ jobs:
       - name: Build site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://nanopix.github.io/' }}
-        run: dotnet tool run engobe build --release --base-url "$SITE_URL"
+        run: dotnet tool run engobe -- build preview --release --base-url "$SITE_URL"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: preview/_site
 
       - name: Deploy to GitHub Pages
         id: deployment
