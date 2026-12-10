@@ -8,6 +8,7 @@
     <title>{{ page.title }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset_url 'img/logo.svg' }}">
     <link rel="stylesheet" href="{{ asset_url 'css/style.css' }}">
+    <noscript><style>.obfuscated-email { display: none; }</style></noscript>
 </head>
 <body>
     {{ include 'header' }}
@@ -25,14 +26,14 @@
             </div>
         </section>
 
-        <section class="section container" id="unternehmen" aria-labelledby="company-title">
+        <section class="section container feature-flipped" id="unternehmen" aria-labelledby="company-title">
             <div class="feature-layout">
-                <img class="feature-art" src="{{ asset_url 'img/beratung-zusammenarbeit.svg' }}" width="800" height="800" alt="" loading="lazy">
                 <div class="feature-copy">
                     <p class="eyebrow">Über nanopix</p>
                     <h2 id="company-title">Beratung und Zusammenarbeit</h2>
                     <p class="draft-note">Informationen zu nanopix und zur Zusammenarbeit werden noch ergänzt.</p>
                 </div>
+                <img class="feature-art" src="{{ asset_url 'img/beratung-zusammenarbeit.svg' }}" width="800" height="800" alt="" loading="lazy">
             </div>
         </section>
 
@@ -63,33 +64,61 @@
             </div>
         </section>
 
-        <section class="section feature-section container" id="hosting" aria-labelledby="hosting-title">
+        <section class="section feature-section container feature-flipped" id="hosting" aria-labelledby="hosting-title">
             <div class="feature-layout">
-                <img class="feature-art" src="{{ asset_url 'img/hosting-pakete.svg' }}" width="800" height="800" alt="" loading="lazy">
                 <div class="feature-copy">
                     <p class="eyebrow">Hosting</p>
                     <h2 id="hosting-title">Hosting-Pakete</h2>
                     <p>WordPress, statische Websites, E-Mail und Seafile.</p>
-                    <p class="draft-note">Paketumfang und Preise werden noch abgestimmt.</p>
+                    <p class="draft-note">Weitere Paketumfänge werden noch abgestimmt.</p>
+                    <a href="#preise">Preise ansehen</a>
+                </div>
+                <img class="feature-art" src="{{ asset_url 'img/hosting-pakete.svg' }}" width="800" height="800" alt="" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section feature-section container" id="preise" aria-labelledby="prices-title">
+            <div class="section-heading">
+                <p class="eyebrow">Preise</p>
+                <h2 id="prices-title">Hosting und Unterstützung</h2>
+            </div>
+            <div class="price-groups">
+                <div>
+                    <h3>Website-Hosting</h3>
+                    <dl class="price-list">
+                        <div><dt>Einmaliges Aufsetzen der Cloud-Infrastruktur</dt><dd>30 € / einmalig</dd></div>
+                        <div><dt>Webhosting (small)</dt><dd>15,00 € / Monat</dd></div>
+                        <div><dt>.de-Domäne</dt><dd>5,00 € / Jahr</dd></div>
+                        <div><dt>Primärer/Sekundärer DNS</dt><dd>1,00 € / Jahr</dd></div>
+                        <div><dt>TLS/SSL-Zertifikat (Managed)</dt><dd>5,00 € / Jahr</dd></div>
+                        <div><dt>TLS/SSL-Zertifikat (Standard)</dt><dd>65,00 € / Jahr</dd></div>
+                        <div><dt>TLS/SSL-Zertifikat (Wildcard)</dt><dd>260,00 € / Jahr</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h3>Unterstützung</h3>
+                    <dl class="price-list">
+                        <div><dt>Umzug einer Webseite</dt><dd>20,00 € / Stunde</dd></div>
+                        <div><dt>Technischer Support</dt><dd>120,00 € / Stunde</dd></div>
+                    </dl>
                 </div>
             </div>
         </section>
 
-        <section class="section association" id="vereine" aria-labelledby="association-title">
-            <div class="container association-content">
-                <div>
+        <section class="section feature-section container" id="vereine" aria-labelledby="association-title">
+            <div class="feature-layout">
+                <div class="feature-copy">
                     <p class="eyebrow">Für Vereine</p>
                     <h2 id="association-title">WordPress-Hosting für Vereine</h2>
-                    <div class="association-copy">
-                        <p>WordPress-Fullservice-Hosting und ergänzende Angebote für Vereine.</p>
-                        <p class="draft-note">Leistungsumfang und Konditionen werden noch abgestimmt.</p>
-                    </div>
+                    <p>WordPress-Fullservice-Hosting und ergänzende Angebote für Vereine.</p>
+                    <p class="draft-note">Leistungsumfang und Konditionen werden noch abgestimmt.</p>
                 </div>
-                <img class="association-art" src="{{ asset_url 'img/vereinsgemeinschaft.svg' }}" width="800" height="800" alt="" loading="lazy">
+                <img class="feature-art" src="{{ asset_url 'img/vereinsgemeinschaft.svg' }}" width="800" height="800" alt="" loading="lazy">
             </div>
         </section>
     </main>
 
     {{ include 'footer' }}
+    <script defer src="{{ plugin_asset_url 'email-protect' 'email-protect.js' }}"></script>
 </body>
 </html>

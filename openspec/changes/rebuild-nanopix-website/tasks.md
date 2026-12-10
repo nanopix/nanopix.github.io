@@ -22,7 +22,14 @@
   - [x] Überarbeitetes Layout auf unterschiedlichen Bildschirmgrößen, mit vergrößerter Schrift und per Tastatur prüfen.
   - [x] Überarbeitete Gestaltungsrichtung mit dem Auftraggeber abstimmen; finale Gestaltung bleibt offen.
   - [x] Kundenzugänge zu Supportportal, Webmailer und Systemstatus auf allen Vorschauseiten verlinken und prüfen.
-- [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen. Kontakt, Impressum und Datenschutz sind in der lokalen Vorschau als ungeprüfte Platzhalter angelegt; Inhalte und Formular stehen noch aus.
+  - [x] Unternehmens-, Administrations-, Hosting- und Vereinsbereiche als einheitliches offenes Layout gestalten; Bereichslabels und responsive Darstellung prüfen.
+  - [x] Footer mit Kontakt, Quicklinks und Kundenzugängen sowie gesonderter Lizenzleiste gestalten und responsiv prüfen.
+  - [x] Bisherige Anschrift und dekorative Symbole für Anschrift und E-Mail im Footer ergänzen und responsiv sowie mit E-Mail-Fallback prüfen.
+  - [x] Inhaltsbereiche in der einspaltigen Ansicht jeweils mit Text vor Bild darstellen; Desktop-Anordnung und Tastaturbedienung prüfen.
+- [ ] 3.2 Freigegebene Inhalte, Kontaktweg und Rechtsseiten integrieren; sämtliche internen Links und Aktionen prüfen. Impressum und Datenschutz sind in der Vorschau als ungeprüfte Platzhalter angelegt; Formular und weitere Inhalte stehen noch aus.
+  - [x] Vom Auftraggeber als gültig bestätigte Preise der bisherigen Website mit unveränderten Einheiten in die Vorschau integrieren und prüfen; weitere Konditionen bleiben offen.
+  - [x] Bestätigten E-Mail-Kontakt aus #1 in der Vorschau bereitstellen; Verzicht auf Karte und geplanten Formularempfänger dokumentieren.
+  - [x] E-Mail-Kontakt mit email-protect 2.0.0 auf Kontaktseite und im Footer verschleiern, ohne JavaScript lesbar halten und unter Root- und Unterpfad sowie im Browser prüfen.
 - [x] 3.3 Entfällt auf Entscheidung des Auftraggebers: Alte Deeplinks müssen nicht erhalten und dafür keine Weiterleitungen eingerichtet werden.
 - [ ] 3.4 Für die im Bildinventar erfassten und im finalen Layout benötigten Foto-Bildplätze eigene oder generierte Motive erstellen bzw. freigegebene Alternativen auswählen; Rechte, Bildausschnitte und Alternativtexte prüfen sowie ein Favicon aus dem eigenen Logo bereitstellen. Die Motive und das SVG-Favicon sind in der Vorschau eingebunden; ihre Verwendung im endgültigen Layout bleibt zu prüfen.
   - [x] Titelbild Hosting: SVG-Entwurf bestätigt und in der Vorschau eingebunden.
@@ -36,6 +43,8 @@
 
 - [ ] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen. Die lokale Vorschau wird automatisiert unter beiden Basis-URLs geprüft; der endgültige Produktionsbuild bleibt vor Go-live zu prüfen.
 - [ ] 4.2 Engobe-Plugin und SMTP-Smarthosting-Dienst integrieren; Formularübermittlung und Fehlerfälle auf der Website Ende zu Ende prüfen.
+  - [ ] Den in #1 bestätigten Formularempfänger serverseitig konfigurieren und die Zustellung testen.
 - [ ] 4.3 Website zur Entwicklung auf GitHub Pages ohne eigene Domain prüfen. Die aktuelle Vorschau ist veröffentlicht und erreichbar; die Prüfung des endgültigen Entwicklungsstands steht noch aus.
   - [x] Workflow auf den Build unter `preview/` umstellen und die öffentliche Entwicklungsvorschau nach Deployment aufrufen und prüfen.
+  - [ ] Pages-Workflow auf Actions mit Node.js 24 aktualisieren, bisheriges Artefaktverhalten bewahren und die Veröffentlichung nach dem nächsten Push prüfen.
 - [ ] 4.4 Produktives Hosting festlegen, separaten Deployment-Pfad vor dem Go-live einrichten und prüfen; produktive Umstellung erst nach erfolgreicher Formularintegration und gesonderter Freigabe durchführen.

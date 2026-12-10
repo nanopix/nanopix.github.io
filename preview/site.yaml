@@ -13,3 +13,6 @@ collections:
     permalink: /:slug/
     sort: weight asc
     layout: page
+    plugins:
+      email-protect:
+        enabled: true

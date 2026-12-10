@@ -8,6 +8,7 @@ Die bestehende Website unter https://www.nanopix.de/ enthält Platzhaltertexte, 
 
 - Die bestehende Struktur, die dunkle Gestaltung und die blauen Akzente als Ausgangspunkt für eine responsive, barrierearme Modernisierung übernehmen.
 - Inhalte, Leistungen, Preise und Kontaktmöglichkeiten prüfen und nach Freigabe vervollständigen; keine ungeprüften Geschäftsangaben veröffentlichen.
+- Den direkten E-Mail-Kontakt mit dem Engobe-Plugin email-protect gegen einfache Scraper verschleiern und ohne JavaScript lesbar halten.
 - Impressum und Datenschutz mit geprüften Angaben bereitstellen und alle Navigationselemente funktionsfähig machen.
 - Die Website mit Engobe aus versionierten Inhalten und Templates generieren und für die Entwicklung über GitHub Actions auf GitHub Pages bereitstellen. Vor dem Go-live einen separaten produktiven Deployment-Pfad einrichten.
 - Das Originaltemplate und alle verwendeten Medien einschließlich Quellen, Lizenzen und erforderlicher Namensnennung vor einer Übernahme prüfen.

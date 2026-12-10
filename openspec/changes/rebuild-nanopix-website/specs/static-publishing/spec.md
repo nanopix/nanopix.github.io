@@ -24,6 +24,10 @@ Der Veröffentlichungsworkflow SHALL den Produktionsbuild zur Entwicklung als Gi
 - **WHEN** der Workflow die Vorschau für die Abstimmung veröffentlicht
 - **THEN** baut er das Projekt unter `preview/` mit der konfigurierten Basis-URL und veröffentlicht dessen Ausgabeverzeichnis; die Seiten kennzeichnen unfertige Inhalte und sind nicht als produktiver Webauftritt auszugeben.
 
+#### Scenario: Unterstützte Action-Laufzeit
+- **WHEN** der Pages-Workflow ausgeführt wird
+- **THEN** verwenden seine JavaScript-Actions einschließlich indirekt eingebundener Actions Node.js 24; das bisherige Artefaktverhalten bleibt erhalten.
+
 ### Requirement: Separates produktives Deployment
 Für den Go-live SHALL ein von GitHub Pages getrennter produktiver Deployment-Pfad eingerichtet und überprüft werden.
 

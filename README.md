@@ -27,6 +27,8 @@ dotnet tool run engobe -- serve preview
 
 Die lokale Vorschau ist unter `http://localhost:5555/index.html` erreichbar; Engobe 2.0.0 liefert für `/` hier derzeit eine 404-Antwort. Inhalte, Kontaktweg und Rechtstexte sind noch nicht vollständig freigegeben. Die Vorschau ist nicht für den produktiven Einsatz bestimmt.
 
+Das Plugin `Engobe.Plugin.EmailProtect` 2.0.0 ist einschließlich Lockdatei und Apache-2.0-Lizenzhinweisen unter `preview/` versioniert; eine separate Installation im Build ist nicht erforderlich. Es verschleiert die E-Mail-Adresse gegen einfache Scraper, schützt sie aber nicht vor JavaScript-fähigen Bots. Ohne JavaScript wird die Adresse in `[at]`-Schreibweise angezeigt.
+
 Die Release-Builds der Vorschau und ihre internen Links und Assets lassen sich mit Python 3 prüfen:
 
 ```sh

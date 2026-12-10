@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "email-protect": {
+      "packageId": "Engobe.Plugin.EmailProtect",
+      "version": "2.0.0",
+      "source": "nuget",
+      "contentHash": "bc293e89bd0009e8c8cb88bd72ac8ab228d88ba2b6e8030e8397675fce7d1180",
+      "trust": "community"
+    }
+  }
+}
