@@ -1,0 +1,8 @@
+title: nanopix
+description: Statische Website von nanopix
+baseUrl: https://nanopix.github.io/
+language: de
+theme: default
+
+home:
+  page: content/index.md
