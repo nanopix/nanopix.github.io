@@ -5,7 +5,7 @@
             <address class="footer-contact">
                 <div class="footer-contact-row">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span>Blumenstr. 8<br>75228 Ispringen</span>
+                    <span>Blumenstraße 8<br>75228 Ispringen</span>
                 </div>
                 <div class="footer-contact-row">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
@@ -16,6 +16,7 @@
         <nav aria-label="Quicklinks">
             <h2 class="footer-title">Quicklinks</h2>
             <ul class="footer-navigation">
+                <li><a href="{{ site.base_path }}/ueber-uns/index.html"{{ if page.slug == 'ueber-uns' }} aria-current="page"{{ end }}>Über uns</a></li>
                 <li><a href="{{ site.base_path }}/kontakt/index.html">Kontakt</a></li>
                 <li><a href="{{ site.base_path }}/impressum/index.html"{{ if page.slug == 'impressum' }} aria-current="page"{{ end }}>Impressum</a></li>
                 <li><a href="{{ site.base_path }}/datenschutz/index.html"{{ if page.slug == 'datenschutz' }} aria-current="page"{{ end }}>Datenschutz</a></li>

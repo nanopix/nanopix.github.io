@@ -168,6 +168,7 @@ class PreviewBuildTests(unittest.TestCase):
                         "kontakt/index.html": "Kontakt",
                         "impressum/index.html": "Impressum",
                         "datenschutz/index.html": "Datenschutz",
+                        "ueber-uns/index.html": "Über uns",
                     }
                     pages = {}
                     for relative in expected:
@@ -175,14 +176,17 @@ class PreviewBuildTests(unittest.TestCase):
                         html = (output / relative).read_text(encoding="utf-8")
                         parser.feed(html)
                         pages[relative] = parser
-                        self.assertEqual(parser.current_links, [expected[relative]])
+                        expected_current_links = [expected[relative]]
+                        if relative == "ueber-uns/index.html":
+                            expected_current_links.append(expected[relative])
+                        self.assertEqual(parser.current_links, expected_current_links)
                         self.assertEqual(parser.robots, "noindex, nofollow")
                         self.assertIn("Entwicklungsvorschau", parser.preview_notice)
                         self.assertIn("nicht freigegeben", parser.preview_notice)
                         self.assertIn("kunden", parser.ids)
                         self.assertIn("#kunden", parser.references)
                         self.assertEqual(parser.footer_titles, ["Kontakt", "Quicklinks", "Für Kunden"])
-                        self.assertIn("Blumenstr. 8", parser.footer_address)
+                        self.assertIn("Blumenstraße 8", parser.footer_address)
                         self.assertIn("75228 Ispringen", parser.footer_address)
                         self.assertEqual(len(parser.footer_contact_icons), 2)
                         self.assertTrue(all(icon.get("aria-hidden") == "true" for icon in parser.footer_contact_icons))
@@ -193,15 +197,23 @@ class PreviewBuildTests(unittest.TestCase):
                         script = parser.email_scripts[0]
                         self.assertIn("defer", script)
                         self.assertRegex(script["src"], r"/plugins/email-protect/email-protect(?:\.[0-9a-f]{8})?\.js$")
-                        locations = ["main", "footer"] if relative == "kontakt/index.html" else ["footer"]
+                        has_main_email = relative in {"kontakt/index.html", "impressum/index.html"}
+                        locations = ["main", "footer"] if has_main_email else ["footer"]
                         self.assertEqual([location for _, location in parser.email_links], locations)
                         for link, _ in parser.email_links:
                             self.assertEqual(link["href"], "#")
                             self.assertEqual(base64.b64decode(link["data-e"]).decode(), "hallo@nanopix.de")
                         self.assertIn("hallo [at] nanopix.de", parser.no_script_text["footer"])
-                        if relative == "kontakt/index.html":
+                        if has_main_email:
                             self.assertIn("hallo [at] nanopix.de", parser.no_script_text["main"])
                         self.assertIn("https://creativecommons.org/licenses/by/4.0/", parser.footer_links)
+                        if relative == "impressum/index.html":
+                            self.assertIn("Entwurf – noch nicht rechtlich geprüft", html)
+                            self.assertIn("Pascal André Soell und Marcel Kummerow GbR", html)
+                            self.assertNotIn("41320/59004", html)
+                        if relative == "ueber-uns/index.html":
+                            self.assertIn("Seit 2014", html)
+                            self.assertIn("Gemeinnützige NGOs und Vereine", html)
                         for customer_url in (
                             "https://support.nanopix.de/",
                             "https://mail.nanopix.de",
