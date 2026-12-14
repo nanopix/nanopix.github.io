@@ -214,6 +214,16 @@ class PreviewBuildTests(unittest.TestCase):
                         if relative == "ueber-uns/index.html":
                             self.assertIn("Seit 2014", html)
                             self.assertIn("Gemeinnützige NGOs und Vereine", html)
+                            self.assertIn("IT mit Herzblut. Ohne Allüren.", html)
+                            self.assertIn("aria-roledescription=Karussell", html)
+                            self.assertEqual(html.count("data-carousel-slide"), 2)
+                            self.assertIn('aria-label="1 von 2: Marcel Kummerow"', html)
+                            self.assertIn('aria-label="2 von 2: Pascal André Soell"', html)
+                            self.assertRegex(html, r"/assets/js/about-carousel(?:\.[0-9a-f]{8})?\.js")
+                            self.assertRegex(html, r"/assets/img/about-marcel(?:\.[0-9a-f]{8})?\.jpg")
+                            self.assertRegex(html, r"/assets/img/about-pascal(?:\.[0-9a-f]{8})?\.jpg")
+                            self.assertIn('data-carousel-controls="" hidden=""', html)
+                            self.assertIn('data-carousel-markers="" aria-label="Porträt auswählen" hidden=""', html)
                         for customer_url in (
                             "https://support.nanopix.de/",
                             "https://mail.nanopix.de",

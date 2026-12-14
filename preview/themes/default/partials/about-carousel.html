@@ -1,0 +1,22 @@
+<section class="about-carousel" data-about-carousel role="region" aria-label="Die Menschen hinter nanopix" aria-roledescription="Karussell">
+    <div class="about-carousel__controls" data-carousel-controls hidden>
+        <button type="button" data-carousel-previous disabled>Vorheriges Porträt</button>
+        <button type="button" data-carousel-next disabled>Nächstes Porträt</button>
+    </div>
+    <div class="about-carousel__track" data-carousel-track tabindex="0" role="group" aria-label="Porträts von Marcel und Pascal">
+        <article class="about-carousel__slide" data-carousel-slide data-slide-name="Marcel Kummerow" data-marker-name="Marcel Kummerow anzeigen" id="portrait-marcel" role="group" aria-roledescription="Folie" aria-label="1 von 2: Marcel Kummerow">
+            <img src="{{ asset_url 'img/about-marcel.jpg' }}" alt="Stilisiertes Porträt von Marcel Kummerow" width="1200" height="1200" loading="lazy" decoding="async">
+            <div class="about-carousel__caption">
+                <h2>Marcel Kummerow</h2>
+            </div>
+        </article>
+        <article class="about-carousel__slide" data-carousel-slide data-slide-name="Pascal André Soell" data-marker-name="Pascal André Soell anzeigen" id="portrait-pascal" role="group" aria-roledescription="Folie" aria-label="2 von 2: Pascal André Soell">
+            <img src="{{ asset_url 'img/about-pascal.jpg' }}" alt="Stilisiertes Porträt von Pascal André Soell" width="400" height="400" loading="lazy" decoding="async">
+            <div class="about-carousel__caption">
+                <h2>Pascal André Soell</h2>
+            </div>
+        </article>
+    </div>
+    <p class="visually-hidden" data-carousel-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <nav class="about-carousel__markers" data-carousel-markers aria-label="Porträt auswählen" hidden></nav>
+</section>

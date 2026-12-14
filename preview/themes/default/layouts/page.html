@@ -24,8 +24,14 @@
             </div>
             {{ end }}
         </article>
+        {{ if page.slug == 'ueber-uns' }}
+        {{ include 'about-carousel' }}
+        {{ end }}
     </main>
     {{ include 'footer' }}
+    {{ if page.slug == 'ueber-uns' }}
+    <script type="module" src="{{ asset_url 'js/about-carousel.js' }}"></script>
+    {{ end }}
     {{ slot 'body_end' }}
 </body>
 </html>
