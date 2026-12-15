@@ -221,7 +221,11 @@ class PreviewBuildTests(unittest.TestCase):
                         script = parser.email_scripts[0]
                         self.assertIn("defer", script)
                         self.assertRegex(script["src"], r"/plugins/email-protect/email-protect(?:\.[0-9a-f]{8})?\.js$")
-                        has_main_email = relative in {"kontakt/index.html", "impressum/index.html"}
+                        has_main_email = relative in {
+                            "kontakt/index.html",
+                            "impressum/index.html",
+                            "datenschutz/index.html",
+                        }
                         locations = ["main", "footer"] if has_main_email else ["footer"]
                         self.assertEqual([location for _, location in parser.email_links], locations)
                         for link, _ in parser.email_links:
@@ -330,9 +334,11 @@ class PreviewBuildTests(unittest.TestCase):
                     self.assertTrue((output / "assets/plugins/contact-form/altcha-LICENSE.txt").is_file())
                     self.assertIn("../datenschutz/", contact.references)
                     privacy_html = (output / "datenschutz/index.html").read_text(encoding="utf-8")
-                    self.assertIn("Dieser Entwurf ist noch nicht rechtlich geprüft", privacy_html)
+                    self.assertIn("Entwurf – noch nicht rechtlich geprüft", privacy_html)
                     self.assertIn("formmail.nanopix.de", privacy_html)
-                    self.assertIn("Aufbewahrungsfristen", privacy_html)
+                    self.assertIn("GitHub Pages", privacy_html)
+                    self.assertIn("Hetzner Online GmbH", privacy_html)
+                    self.assertIn("Aufbewahrungsfrist", privacy_html)
                     for relative in ("impressum/index.html", "datenschutz/index.html"):
                         self.assertIn(
                             "Platzhalter · nicht freigegeben",
