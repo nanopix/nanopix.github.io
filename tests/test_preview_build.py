@@ -31,6 +31,12 @@ class PageParser(HTMLParser):
         self.main_links = []
         self.email_links = []
         self.email_scripts = []
+        self.contact_forms = []
+        self.contact_fieldsets = []
+        self.contact_fields = []
+        self.contact_submit_buttons = []
+        self.resource_references = []
+        self._in_contact_form = False
         self.no_script_text = {"main": "", "footer": ""}
         self._no_script = False
         self._current_link = False
@@ -63,6 +69,15 @@ class PageParser(HTMLParser):
             self._main = True
         if tag == "noscript":
             self._no_script = True
+        if tag == "form" and "data-contact-form" in attrs:
+            self.contact_forms.append(attrs)
+            self._in_contact_form = True
+        if self._in_contact_form and tag == "fieldset" and "data-contact-fields" in attrs:
+            self.contact_fieldsets.append(attrs)
+        if self._in_contact_form and tag in {"input", "textarea"}:
+            self.contact_fields.append((tag, attrs))
+        if self._in_contact_form and tag == "button" and attrs.get("type") == "submit":
+            self.contact_submit_buttons.append(attrs)
         if tag == "a" and "obfuscated-email" in attrs.get("class", "").split():
             self.email_links.append((attrs, "footer" if self._footer else "main" if self._main else None))
         if tag == "script" and "email-protect" in attrs.get("src", ""):
@@ -87,6 +102,13 @@ class PageParser(HTMLParser):
             self.references.append(attrs["href"])
         if tag in {"img", "script"} and attrs.get("src"):
             self.references.append(attrs["src"])
+        if tag in {"img", "script", "iframe", "source"} and attrs.get("src"):
+            self.resource_references.append(attrs["src"])
+        if tag == "link" and attrs.get("href") and (
+            "stylesheet" in attrs.get("rel", "").split()
+            or "icon" in attrs.get("rel", "").split()
+        ):
+            self.resource_references.append(attrs["href"])
         if tag == "img":
             self.images.append(attrs)
         if tag == "a" and attrs.get("aria-current") == "page":
@@ -113,6 +135,8 @@ class PageParser(HTMLParser):
             self._main = False
         if tag == "noscript":
             self._no_script = False
+        if tag == "form":
+            self._in_contact_form = False
 
     def handle_data(self, data):
         if self._current_link and data.strip():
@@ -142,7 +166,7 @@ class PreviewBuildTests(unittest.TestCase):
             )
             for content in [
                 "content/index.md",
-                "content/pages/kontakt.md",
+                "content/contact/kontakt.md",
                 "content/pages/impressum.md",
                 "content/pages/datenschutz.md",
             ]:
@@ -266,7 +290,49 @@ class PreviewBuildTests(unittest.TestCase):
                     contact = pages["kontakt/index.html"]
                     contact_html = (output / "kontakt/index.html").read_text(encoding="utf-8")
                     self.assertNotIn("Platzhalter · nicht freigegeben", contact_html)
-                    self.assertIn("Kontaktformular ist geplant", contact_html)
+                    self.assertNotIn("Kontaktformular ist geplant", contact_html)
+                    self.assertEqual(len(contact.contact_forms), 1)
+                    form = contact.contact_forms[0]
+                    self.assertEqual(form.get("data-contact-form-id"), "form-npx-site")
+                    self.assertEqual(form.get("data-contact-endpoint"), "https://formmail.nanopix.de")
+                    self.assertEqual(form.get("method"), "post")
+                    self.assertEqual(len(contact.contact_fieldsets), 1)
+                    self.assertIn("disabled", contact.contact_fieldsets[0])
+                    self.assertEqual(
+                        {
+                            attrs["name"]
+                            for _, attrs in contact.contact_fields
+                            if attrs.get("name")
+                        },
+                        {"name", "email", "subject", "message"},
+                    )
+                    required_fields = {
+                        attrs["name"]
+                        for _, attrs in contact.contact_fields
+                        if "required" in attrs
+                    }
+                    self.assertEqual(required_fields, {"email", "message"})
+                    self.assertEqual(len(contact.contact_submit_buttons), 1)
+                    self.assertIn("disabled", contact.contact_submit_buttons[0])
+                    self.assertIn(
+                        "Zum Senden des Formulars muss JavaScript aktiviert sein.",
+                        contact.no_script_text["main"],
+                    )
+                    contact_scripts = [
+                        reference for reference in contact.references
+                        if "/plugins/contact-form/contact-form." in reference
+                    ]
+                    self.assertEqual(len(contact_scripts), 1)
+                    self.assertRegex(
+                        contact_scripts[0],
+                        r"/assets/plugins/contact-form/contact-form\.[0-9a-f]{8}\.js$",
+                    )
+                    self.assertTrue((output / "assets/plugins/contact-form/altcha-LICENSE.txt").is_file())
+                    self.assertIn("../datenschutz/", contact.references)
+                    privacy_html = (output / "datenschutz/index.html").read_text(encoding="utf-8")
+                    self.assertIn("Dieser Entwurf ist noch nicht rechtlich geprüft", privacy_html)
+                    self.assertIn("formmail.nanopix.de", privacy_html)
+                    self.assertIn("Aufbewahrungsfristen", privacy_html)
                     for relative in ("impressum/index.html", "datenschutz/index.html"):
                         self.assertIn(
                             "Platzhalter · nicht freigegeben",
@@ -275,6 +341,22 @@ class PreviewBuildTests(unittest.TestCase):
 
                     for relative, page in pages.items():
                         page_url = urljoin(base_url, relative)
+                        contact_scripts = [
+                            reference for reference in page.references
+                            if "/plugins/contact-form/contact-form." in reference
+                        ]
+                        self.assertEqual(
+                            len(contact_scripts),
+                            1 if relative == "kontakt/index.html" else 0,
+                            relative,
+                        )
+                        for resource in page.resource_references:
+                            url = urlsplit(urljoin(page_url, resource))
+                            self.assertEqual(
+                                (url.scheme, url.netloc),
+                                ("https", "example.test"),
+                                f"{relative}: external resource {resource}",
+                            )
                         for reference in page.references:
                             url = urlsplit(urljoin(page_url, reference))
                             if url.scheme not in {"http", "https"} or url.netloc != "example.test":

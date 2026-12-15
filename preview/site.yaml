@@ -16,3 +16,13 @@ collections:
     plugins:
       email-protect:
         enabled: true
+  contact:
+    directory: content/contact
+    permalink: /:slug/
+    sort: weight asc
+    layout: page
+    plugins:
+      email-protect:
+        enabled: true
+      contact-form:
+        enabled: true
