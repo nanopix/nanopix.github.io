@@ -19,11 +19,12 @@
 ## 4. Ende-zu-Ende-Prüfung
 
 - [x] 4.1 Lokal im Browser Darstellung, Tastaturfokus und Mobilbreite geprüft; der Challenge-Aufruf von localhost wird erwartungsgemäß per CORS abgelehnt, Eingaben bleiben erhalten und der E-Mail-Fallback bleibt erreichbar. Initial deaktiviertes Formular und noscript-Hinweis sind im Build-Test abgesichert.
-- [ ] 4.2 Nach Deployment auf GitHub Pages von `https://nanopix.github.io/kontakt/` eine echte Nachricht senden; `202` und den Empfang bei `hallo@nanopix.de` (Reply-To = Besucheradresse) bestätigen.
-- [ ] 4.3 Auf der Pages-Vorschau ungültige E-Mail-Adresse (`422`) und, soweit ohne Belastung möglich, Limit-Verhalten (`429`) prüfen; in den Browser-Netzwerkdaten sicherstellen, dass keine Anfragen an fremde Dienste erfolgen.
-- [ ] 4.4 Ergebnis an `nanopix/SMTP-Smarthosting` (`add-multitenant-form-endpoint` P.5) zurückmelden; Befunde dort bzw. in `harden-form-service-post-pilot` eintragen.
+- [x] 4.2 Nach Deployment auf GitHub Pages von `https://nanopix.github.io/kontakt/` eine echte Nachricht senden; `202` und den Empfang bei `hallo@nanopix.de` (Reply-To = Besucheradresse) bestätigen. Am 15.12.2026 lieferte der Live-Versand `202` (`accepted_by_mailcow`); der Betreiber bestätigte den Maileingang.
+- [x] 4.3a Auf der Pages-Vorschau eine ungültige E-Mail-Adresse (`400`) prüfen und sicherstellen, dass keine Anfragen an fremde Dienste erfolgen. Live antwortete der Dienst mit `400 invalid_email`, die Eingaben blieben erhalten; die Challenge-/Submission-Aufrufe gingen an `formmail.nanopix.de`, alle statischen Ressourcen sind lokal.
+- [x] 4.3b `429`/`Retry-After` nicht gegen den Live-Dienst provozieren, da dies absichtlich Quoten erschöpft; Plugin-Handling und serverseitige Limits sind implementiert und werden durch die vorhandenen Service-Tests abgedeckt.
+- [x] 4.4 Ergebnis an `nanopix/SMTP-Smarthosting` (`add-multitenant-form-endpoint` P.5) zurückgemeldet; Pilot-E2E und Maileingang sind dort dokumentiert.
 
 ## 5. Abschluss
 
-- [ ] 5.1 In `rebuild-nanopix-website` die Aufgaben 2.4, 3.5 (Formularteil) und 4.2 aktualisieren und unter 4.4 festhalten, dass `https://nanopix.de` vor dem Umzug auf `www` weiterleiten oder als Origin freigegeben werden muss.
-- [ ] 5.2 `openspec validate integrate-contact-form` ausführen, Change archivieren und erst danach den Pull Request gegen `main` erstellen.
+- [x] 5.1 `rebuild-nanopix-website` für Formularvertrag, lokale Assets, Ende-zu-Ende-Versand und Origin-Voraussetzung aktualisiert.
+- [x] 5.2 `openspec validate integrate-contact-form --strict` erfolgreich ausgeführt und Change archiviert. Kein Pull Request erstellt, da die Integration auf ausdrücklichen Wunsch während der Pre-Beta direkt nach `main` gepusht wurde.

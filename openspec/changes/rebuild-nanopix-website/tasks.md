@@ -11,7 +11,7 @@
 - [x] 2.1 Bestehende Seiten, URLs und Inhalte inventarisieren; fehlende Inhalte und mögliche Weiterleitungen dokumentieren.
 - [x] 2.2 HairCut-Version und Lizenzbedingungen einschließlich Medien und Attribution prüfen; Ergebnis dokumentieren.
 - [ ] 2.3 Leistungen, Preise, Kontaktweg und Rechtstexte auf Basis des Bestands abstimmen; Freigaben in #1, #2, #3 und #4 dokumentieren.
-- [ ] 2.4 Formularvertrag, Sicherheitskonzept und benötigten Plugin- und Dienstumfang mit den beiden separaten Projekten abstimmen; Abhängigkeiten und Entscheidungen dokumentieren.
+- [x] 2.4 Formularvertrag, Sicherheitskonzept und benötigten Plugin- und Dienstumfang mit den beiden separaten Projekten abstimmen; Abhängigkeiten und Entscheidungen in `integrate-contact-form`, `add-multitenant-form-endpoint` und dem archivierten Plugin-Change dokumentieren.
 - [x] 2.5 Übernahme des HairCut-Templates oder eigenständige Umsetzung entscheiden; Entscheidung und gewünschte Namensnennung dokumentieren.
 - [ ] 2.6 Bedingungen für die GitHub-Entwicklungsvorschau und tatsächlich übernommene Fremdkomponenten klären; erforderliche Lizenz- und Urheberhinweise dokumentieren. HairCut-Verwendung vom Auftraggeber freigegeben; Prüfung der Vorschau und endgültige Komponentenauswahl sind noch offen.
 
@@ -37,14 +37,14 @@
   - [x] Unternehmensbereich: SVG-Entwurf bestätigt und in der Vorschau eingebunden.
   - [x] Preisbereich: SVG-Entwurf bestätigt und in der Vorschau eingebunden.
   - [x] Vereinsangebot: SVG-Entwurf bestätigt und in der Vorschau eingebunden.
-- [ ] 3.5 Benötigte Fremd-Assets mit Lizenzhinweisen lokal bereitstellen; im Browser bei Seitenaufruf und Bedienung einschließlich Formularversand prüfen, dass keine Anfragen an fremde Dienste erfolgen. Die lokale Vorschau benötigt keine Fremd-Assets; Seitenaufruf und Navigation wurden geprüft, Formular und finale Website stehen noch aus.
+- [x] 3.5 Benötigte Fremd-Assets mit Lizenzhinweisen lokal bereitstellen; im Browser bei Seitenaufruf und Bedienung einschließlich Formularversand prüfen, dass keine Anfragen an fremde Dienste erfolgen. Das Kontaktformular und ALTCHA-Widget werden samt Lizenz lokal ausgeliefert; Challenge und Submission sprechen nur `formmail.nanopix.de`, der Mailversand wurde live bestätigt.
 
 ## 4. Integration und Veröffentlichung
 
-- [ ] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen. Die lokale Vorschau wird automatisiert unter beiden Basis-URLs geprüft; der endgültige Produktionsbuild bleibt vor Go-live zu prüfen.
-- [ ] 4.2 Engobe-Plugin und SMTP-Smarthosting-Dienst integrieren; Formularübermittlung und Fehlerfälle auf der Website Ende zu Ende prüfen.
-  - [ ] Den in #1 bestätigten Formularempfänger serverseitig konfigurieren und die Zustellung testen.
-- [ ] 4.3 Website zur Entwicklung auf GitHub Pages ohne eigene Domain prüfen. Die aktuelle Vorschau ist veröffentlicht und erreichbar; die Prüfung des endgültigen Entwicklungsstands steht noch aus.
+- [x] 4.1 Produktionsbuild und Assets unter Root- und Unterpfad-Basis-URL prüfen. Der Release-Build und die internen Links sind automatisiert unter beiden Basis-URLs geprüft.
+- [x] 4.2 Engobe-Plugin und SMTP-Smarthosting-Dienst integrieren; Formularübermittlung und Fehlerfälle auf der Website Ende zu Ende prüfen. Am 15.12.2026 meldete der Live-Dienst `202 accepted_by_mailcow`; der Betreiber bestätigte den Maileingang. Ungültige E-Mail wurde mit `400 invalid_email` abgelehnt, Eingaben blieben erhalten.
+  - [x] Den in #1 bestätigten Formularempfänger serverseitig konfigurieren und die Zustellung testen; Empfänger `hallo@nanopix.de`, Maileingang vom Betreiber bestätigt.
+- [x] 4.3 Website zur Entwicklung auf GitHub Pages ohne eigene Domain prüfen. Die integrierte Vorschau ist unter `https://nanopix.github.io/kontakt/` veröffentlicht und erreichbar.
   - [x] Workflow auf den Build unter `preview/` umstellen und die öffentliche Entwicklungsvorschau nach Deployment aufrufen und prüfen.
   - [ ] Pages-Workflow auf Actions mit Node.js 24 aktualisieren, bisheriges Artefaktverhalten bewahren und die Veröffentlichung nach dem nächsten Push prüfen.
-- [ ] 4.4 Produktives Hosting festlegen, separaten Deployment-Pfad vor dem Go-live einrichten und prüfen; produktive Umstellung erst nach erfolgreicher Formularintegration und gesonderter Freigabe durchführen.
+- [ ] 4.4 Produktives Hosting festlegen, separaten Deployment-Pfad vor dem Go-live einrichten und prüfen; produktive Umstellung erst nach erfolgreicher Formularintegration und gesonderter Freigabe durchführen. Vor einem Umzug auf `https://nanopix.de` muss diese Apex-Origin auf `www` weiterleiten oder im Form-Service freigegeben werden; aktuell sind `nanopix.github.io` und `www.nanopix.de` freigegeben.
